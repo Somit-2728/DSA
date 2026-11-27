@@ -1,22 +1,26 @@
 class Solution {
     public int countSubstrings(String s) {
-        int count=0;
-        for(int i=0;i<s.length();i++){
-            count += expand(s,i,i);
-            count += expand(s,i,i+1);
+        int count =0;
+        for(int i=0; i< s.length();i++){
+            for(int j=i; j<s.length();j++){
+                if(isPalindrome(s.substring(i,j+1))){
+                    count++;
+                }
+            }
         }
         return count;
     }
 
-    public static int expand(String s, int left , int right){
-        int count=0;
-        while(left >=0 && right < s.length() && s.charAt(left) == s.charAt(right)){
-            count++;
-            right++;
-            left--;
-
+    public boolean isPalindrome(String j){
+        int l=0;
+        int r= j.length()-1;
+        while(l < r){
+            if(j.charAt(l) != j.charAt(r)){
+                return false;
+            }
+            l++;
+            r--;
         }
-        return count;
+        return true;
     }
-
 }
