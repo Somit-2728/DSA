@@ -23,9 +23,7 @@ class Solution {
             count++;
         }
 
-        if(count < 3){
-            return head;
-        }
+        
 
         ListNode dummy = new ListNode(0);
         dummy.next = head;
